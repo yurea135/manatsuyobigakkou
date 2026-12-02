@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>真夏予備学校｜東京淫夢大学 専門予備校（MANATSU YOBIKO）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#09152b',
+              900: '#0f2347',
+              800: '#173466',
+              700: '#21488a',
+            },
+            gold: {
+              400: '#e2ba4b',
+              500: '#c59b27',
+              600: '#a67f17',
+            },
+            crimson: {
+              600: '#9e1b32',
+              700: '#7f1427',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-400 selection:text-navy-950">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-navy-950 text-slate-300 text-xs border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-medium text-gold-400">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i>
+          1919年創立 東京淫夢大学 専門指導機関
+        </span>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <span class="hidden sm:inline">下北沢本校・泉南イオン・県北・ソウル各キャンパス対応</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://tokyoinmu-u.jp/" target="_blank" rel="noopener noreferrer" class="hover:text-white inline-flex items-center gap-1 transition-colors">
+          東京淫夢大学 公式サイト
+          <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+        <a href="https://tokyoinmu-u.jp/pastexam/" target="_blank" rel="noopener noreferrer" class="hover:text-white inline-flex items-center gap-1 transition-colors">
+          東淫大 過去問アーカイブ
+          <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <svg class="w-10 h-10 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 4L56 14V32C56 46.5 45.5 56.5 32 60C18.5 56.5 8 46.5 8 32V14L32 4Z" fill="#0f2347" stroke="#c59b27" stroke-width="2.5"/>
+          <path d="M32 10L50 17.5V31.5C50 42.8 42 50.5 32 53.5C22 50.5 14 42.8 14 31.5V17.5L32 10Z" fill="#173466"/>
+          <path d="M22 25H42M32 21V43M24 34L32 27L40 34" stroke="#e2ba4b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="18" r="2.2" fill="#e2ba4b"/>
+        </svg>
+        <div>
+          <div class="text-lg font-black tracking-tight text-navy-900 leading-none group-hover:text-crimson-600 transition-colors">真夏予備学校</div>
+          <div class="text-[10px] font-semibold tracking-widest text-slate-500 mt-1 uppercase">Manatsu Prep School</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-bold text-slate-700">
+        <a href="#news" class="hover:text-navy-900 transition-colors whitespace-nowrap">入試速報</a>
+        <a href="#past-exams" class="text-crimson-600 hover:text-crimson-700 transition-colors whitespace-nowrap flex items-center gap-1">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>過去問解説
+        </a>
+        <a href="#courses" class="hover:text-navy-900 transition-colors whitespace-nowrap">コース案内</a>
+        <a href="#instructors" class="hover:text-navy-900 transition-colors whitespace-nowrap">講師陣</a>
+        <a href="#analytics" class="hover:text-navy-900 transition-colors whitespace-nowrap">合格実績</a>
+        <a href="#simulator" class="hover:text-navy-900 transition-colors whitespace-nowrap">合格判定</a>
+        <a href="#campuses" class="hover:text-navy-900 transition-colors whitespace-nowrap">校舎</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5">
+        <button id="open-bookmarks-btn" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+          <i data-lucide="bookmark" class="w-4 h-4 text-gold-600"></i>
+          <span class="hidden sm:inline">検討リスト</span>
+          <span id="bookmark-count" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-navy-900 text-white text-[11px] font-bold">0</span>
+        </button>
+        <button id="open-inquiry-header-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          資料請求・入学相談
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+      <a href="#news" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">入試速報</a>
+      <a href="#past-exams" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-crimson-600 hover:bg-slate-100">過去問・解答解説アーカイブ</a>
+      <a href="#courses" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">コース案内</a>
+      <a href="#instructors" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">講師陣</a>
+      <a href="#analytics" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">合格実績・分析</a>
+      <a href="#simulator" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">合格判定</a>
+      <a href="#campuses" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">校舎アクセス</a>
+      <button id="open-inquiry-mobile-btn" type="button" class="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-crimson-600 text-white text-sm font-bold">
+        <i data-lucide="file-text" class="w-4 h-4"></i>
+        資料請求・入学相談
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-pattern text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold-400/40 text-gold-400 text-xs font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+            2027年度 東京淫夢大学入試・2026年度過去問解説公開中
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+            <span class="text-gold-400">810点</span>の壁を、突破せよ。<br />
+            東淫大合格への最短王道。
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            真夏予備学校は、1919年創立・QS世界大学ランキング81位の国↑公↓立「東京淫夢大学」に特化した日本唯一の専門予備校です。野獣医学部をはじめとする全9学部の最新出題傾向、2026年度理系数学「超難化」や英語第4問の徹底解説、漢字検定「漢之見本」まで完全網羅。
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#past-exams" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5">
+              <i data-lucide="book-open-check" class="w-5 h-5"></i>
+              2026年度 過去問・解答解説を見る
+            </a>
+            <a href="#simulator" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition-all">
+              <i data-lucide="calculator" class="w-5 h-5 text-gold-400"></i>
+              810点 合格判定
+            </a>
+            <button id="open-inquiry-hero-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-crimson-600/90 hover:bg-crimson-600 text-white font-bold text-sm sm:text-base transition-all">
+              <i data-lucide="sparkles" class="w-5 h-5 text-gold-400"></i>
+              無料体験授業・資料請求
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero KPI Panel -->
+        <div class="lg:col-span-5 animate-float">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-400">2026年度 合格実績速報</span>
+              <span class="text-xs text-slate-300">真夏予備学校 調べ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-navy-950/60 rounded-xl p-4 border border-white/10">
+                <div class="text-xs text-slate-300">東淫大 現役・浪人合格者</div>
+                <div class="text-3xl font-black text-white mt-1"><span data-count-to="1145" data-decimals="0">1,145</span><span class="text-sm font-bold text-gold-400 ml-1">名</span></div>
+                <div class="text-[11px] text-emerald-400 mt-1 font-medium">前年比 +114%</div>
+              </div>
+              <div class="bg-navy-950/60 rounded-xl p-4 border border-white/10">
+                <div class="text-xs text-slate-300">野獣医学部 合格占有率</div>
+                <div class="text-3xl font-black text-gold-400 mt-1"><span data-count-to="81.0" data-decimals="1">81.0</span><span class="text-sm font-bold text-white ml-1">%</span></div>
+                <div class="text-[11px] text-slate-300 mt-1">専門対策クラス実績</div>
+              </div>
+              <div class="bg-navy-950/60 rounded-xl p-4 border border-white/10">
+                <div class="text-xs text-slate-300">過去問・語録的中率</div>
+                <div class="text-3xl font-black text-white mt-1"><span data-count-to="93.1" data-decimals="1">93.1</span><span class="text-sm font-bold text-gold-400 ml-1">%</span></div>
+                <div class="text-[11px] text-slate-300 mt-1">直前予想ゼミより</div>
+              </div>
+              <div class="bg-navy-950/60 rounded-xl p-4 border border-white/10">
+                <div class="text-xs text-slate-300">自習室 開放時間</div>
+                <div class="text-3xl font-black text-white mt-1">8:10<span class="text-sm font-bold text-slate-300 ml-1">〜</span></div>
+                <div class="text-[11px] text-gold-400 mt-1">23:00まで年中無休</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-300 flex items-center gap-2 bg-navy-950/50 px-3.5 py-2.5 rounded-lg border border-white/10">
+              <i data-lucide="info" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>全校舎にて無料アイスティーサーバーを常設しています。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News & Announcements Section -->
+  <section id="news" class="reveal py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold tracking-widest text-crimson-600 uppercase">Admissions &amp; News</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">東淫大 入試速報・お知らせ</h2>
+      </div>
+      <div class="flex flex-wrap gap-2" id="news-filters">
+        <button type="button" data-news-cat="all" class="news-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-900 text-white transition-colors">すべて</button>
+        <button type="button" data-news-cat="入試情報" class="news-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors">入試情報</button>
+        <button type="button" data-news-cat="講習案内" class="news-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors">講習案内</button>
+        <button type="button" data-news-cat="模試" class="news-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors">模試</button>
+      </div>
+    </div>
+    <div id="news-list" class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100 overflow-hidden"></div>
+  </section>
+
+  <!-- Past Exam Archive & Explanations Section -->
+  <section id="past-exams" class="reveal py-14 bg-navy-950 text-white border-y border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Past Exam Archive &amp; Solutions</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">東京淫夢大学 過去問・解答解説アーカイブ</h2>
+          <p class="text-sm text-slate-300 mt-1">公式サイト公開の2026年度入試問題・模範解答に基づく、真夏予備学校講師陣の徹底解説＆実践チャレンジ。</p>
+        </div>
+        <a href="https://tokyoinmu-u.jp/pastexam/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-gold-400 transition-colors self-start md:self-auto">
+          東淫大 公式過去問ページへ <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div id="exam-subject-list" class="lg:col-span-4 space-y-3"></div>
+        <div id="exam-viewer-panel" class="lg:col-span-8 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section id="courses" class="reveal py-14 bg-slate-100/80 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-crimson-600 uppercase">Curriculum &amp; Courses</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">東京淫夢大学 対策コース一覧</h2>
+          <p class="text-sm text-slate-600 mt-1">学部別の出題傾向と志望キャンパスの特色に合わせた完全専門カリキュラム。</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="course-tabs">
+          <button type="button" data-course-cat="all" class="course-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition-colors">すべて</button>
+          <button type="button" data-course-cat="本科" class="course-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors">本科（高卒生）</button>
+          <button type="button" data-course-cat="現役生" class="course-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors">現役生</button>
+          <button type="button" data-course-cat="特別講習" class="course-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors">特別講習</button>
+        </div>
+      </div>
+
+      <div id="courses-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Instructors Section -->
+  <section id="instructors" class="reveal py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold tracking-widest text-crimson-600 uppercase">Faculty</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">東淫大入試を知り尽くした精鋭講師陣</h2>
+      <p class="text-sm text-slate-600 mt-2">過去の入試問題（模範解答含む）を徹底解剖し、合格への最短ルートを提示します。</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-12 h-12 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-black text-lg shrink-0">田</div>
+          <div>
+            <div class="text-xs font-bold text-crimson-600">現代文・語録学主任</div>
+            <h3 class="text-base font-black text-navy-900">田所 浩一 先生</h3>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed flex-1">
+          「まず、問題文を『見とけよ見とけよ〜』の精神で精読することから始めよう。行間の機微を読み解けば、東淫大現代文は必ず得点源になる。」
+        </p>
+        <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-slate-500">担当：野獣医学部 現代文演習</div>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-12 h-12 rounded-full bg-navy-800 text-white flex items-center justify-center font-black text-lg shrink-0">遠</div>
+          <div>
+            <div class="text-xs font-bold text-crimson-600">理系数学・整数論</div>
+            <h3 class="text-base font-black text-navy-900">遠野 翔太 先生</h3>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed flex-1">
+          「2026年度の理系数学は超難化したが、本質は基本定理の組み合わせ。焦ってはいけない。まずは温かいお茶でも飲んで冷静に思考を整理しよう。」
+        </p>
+        <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-slate-500">担当：理系数学「超難化」攻略ゼミ</div>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-12 h-12 rounded-full bg-crimson-600 text-white flex items-center justify-center font-black text-lg shrink-0">三</div>
+          <div>
+            <div class="text-xs font-bold text-crimson-600">物理・運動力学</div>
+            <h3 class="text-base font-black text-navy-900">三浦 健太 先生</h3>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed flex-1">
+          「迫真の演習量こそが、試験本番の極限状態で君を支える。基礎の型を反復し、屋上での実験問題や力学の応用を完全に攻略しよう。」
+        </p>
+        <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-slate-500">担当：東淫大 理科特講（物理）</div>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-12 h-12 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center font-black text-lg shrink-0">木</div>
+          <div>
+            <div class="text-xs font-bold text-crimson-600">漢之見本・古典</div>
+            <h3 class="text-base font-black text-navy-900">木村 拓也 先生</h3>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed flex-1">
+          「東京淫夢大学が推奨する漢字検定『漢之見本』を見とけ読み解けよ〜。漢検準一級相当の語彙力を身につければ、小論文でも圧倒的優位に立てる。」
+        </p>
+        <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-slate-500">担当：漢之見本 完全制覇ゼミ</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Analytics & Charts Section -->
+  <section id="analytics" class="reveal py-14 bg-slate-100/80 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-crimson-600 uppercase">Data &amp; Results</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">合格実績・入試データ分析</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="analytics-faculty-select" class="text-xs font-bold text-slate-600">分析対象学部：</label>
+          <select id="analytics-faculty-select" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900">
+            <option value="beast">野獣医学部（下北沢）</option>
+            <option value="general">総合淫夢学部（下北沢）</option>
+            <option value="kenhoku">県北自然学部（岡山）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-black text-navy-900">真夏予備学校 東淫大合格者数推移（名）</h3>
+            <span class="text-xs font-semibold text-slate-500">2024–2026年度</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="passTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-black text-navy-900">科目別 合格者平均点 vs 合格最低ライン（%）</h3>
+            <span id="analytics-faculty-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-navy-900 text-gold-400">野獣医学部</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="subjectBalanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Score Simulator -->
+  <section id="simulator" class="reveal py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-navy-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Admission Simulator</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1">東淫大 合格可能性判定ツール（公式810点配点）</h2>
+            <p class="text-sm text-slate-300 mt-1">東京淫夢大学公式の理系配点・文系配点（各810点満点）に合わせて判定できます。</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="sim-faculty" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-navy-950 border border-white/20 text-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-gold-400">
+              <option value="beast">野獣医学部（下北沢）— 目標 648点</option>
+              <option value="general">総合淫夢学部（下北沢）— 目標 590点</option>
+              <option value="sennan">泉南イオン経済学部（大阪）— 目標 540点</option>
+              <option value="kenhoku">県北自然学部（岡山）— 目標 510点</option>
+              <option value="seoul">ソウル国際学部（韓国）— 目標 480点</option>
+            </select>
+            <div class="flex gap-2">
+              <button type="button" data-track="science" class="sim-track-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 transition-colors">理系配点</button>
+              <button type="button" data-track="humanities" class="sim-track-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-950 text-slate-300 border border-white/15 hover:text-white transition-colors">文系配点</button>
+            </div>
+          </div>
+
+          <div id="sim-track-label" class="text-xs font-bold text-gold-400">理系配点（公式810点満点）</div>
+          <div id="sim-sliders-container" class="grid sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Simulator Result Card -->
+        <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 sm:p-7 shadow-lg space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="text-xs font-bold text-slate-500">判定結果レポート</span>
+            <span id="sim-target-label" class="text-xs font-bold text-navy-900">野獣医学部</span>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-slate-500 font-semibold">合計スコア</div>
+              <div class="text-4xl font-black text-navy-900">
+                <span id="sim-total">585</span><span class="text-base font-bold text-slate-400"> / 810点</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-500 mt-1">得点率：<span id="sim-rate" class="text-navy-900 font-bold">72.2%</span></div>
+            </div>
+            <div id="sim-grade-badge" class="w-20 h-20 rounded-2xl bg-amber-100 text-amber-800 border-2 border-amber-400 flex flex-col items-center justify-center shrink-0">
+              <span class="text-3xl font-black leading-none">B</span>
+              <span class="text-[10px] font-bold mt-1">有望圏</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="sim-progress-bar" class="h-full bg-navy-900 transition-all duration-300" style="width: 72%"></div>
+          </div>
+          <p id="sim-advice" class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200"></p>
+          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+            <button id="sim-apply-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-bold transition-colors">
+              <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+              推奨講座で相談する
+            </button>
+            <button id="sim-reset-btn" type="button" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-bold transition-colors">
+              リセット
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campuses Section -->
+  <section id="campuses" class="reveal py-14 bg-slate-100/80 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold tracking-widest text-crimson-600 uppercase">Campuses</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">校舎アクセス・自習室案内</h2>
+        <p class="text-sm text-slate-600 mt-1">東京淫夢大学の各キャンパスに対応した全国・海外4校舎体制。</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-6" id="campus-tabs">
+        <button type="button" data-campus="shimokita" class="campus-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition-colors">下北沢本校</button>
+        <button type="button" data-campus="sennan" class="campus-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors">泉南イオンサテライト校</button>
+        <button type="button" data-campus="kenhoku" class="campus-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors">岡山・県北校</button>
+        <button type="button" data-campus="seoul" class="campus-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors">ソウル特別校</button>
+      </div>
+
+      <div id="campus-panel" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm max-w-4xl mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 py-10 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="text-white font-black text-lg">真夏予備学校（MANATSU YOBIKO）</div>
+        <p class="text-xs mt-1 text-slate-400">東京淫夢大学 専門予備校｜下北沢・泉南・県北・ソウル</p>
+        <p class="text-[11px] mt-2 text-slate-500">※本サイトは「東京淫夢大学（tokyoinmu-u.jp）」の世界観に合わせたフィクション・パロディ予備校サイトです。</p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-xs font-semibold">
+        <a href="https://tokyoinmu-u.jp/" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">東京淫夢大学 公式HP</a>
+        <a href="https://tokyoinmu-u.jp/pastexam/" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">過去問ページ</a>
+        <a href="#past-exams" class="hover:text-white">過去問解説</a>
+        <a href="#courses" class="hover:text-white">コース案内</a>
+        <a href="#simulator" class="hover:text-white">合格判定</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-card" class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 relative">
+      <button id="modal-close-btn" type="button" aria-label="閉じる" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg border border-gold-400/40 text-xs sm:text-sm font-bold flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+    <span id="toast-msg">更新しました</span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/past_exams.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

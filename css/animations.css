@@ -1,0 +1,97 @@
+/* 真夏予備学校 アニメーション・スタイルシート */
+body {
+  font-family: "Noto Sans JP", "Inter", sans-serif;
+}
+
+.hero-pattern {
+  background-color: #09152b;
+  background-image: radial-gradient(circle at 20% 25%, rgba(197, 155, 39, 0.18) 0%, transparent 45%),
+                    radial-gradient(circle at 80% 75%, rgba(158, 27, 50, 0.22) 0%, transparent 45%);
+  position: relative;
+}
+
+.hero-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(226, 186, 75, 0.06) 50%, transparent 70%);
+  background-size: 200% 200%;
+  animation: heroShimmer 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes heroShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUpIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUpIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Pop */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-animate {
+  animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Explanation Step Reveal */
+@keyframes stepSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step-reveal {
+  animation: stepSlide 0.35s ease-out forwards;
+}
+
+input[type="range"] {
+  accent-color: #0f2347;
+}
