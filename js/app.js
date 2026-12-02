@@ -9,7 +9,8 @@ let state = {
   selectedExamTab: 'question',
   revealedSteps: 1,
   quizAnswers: {},
-  simTrack: 'science'
+  simTrack: 'science',
+  activeScene: 0
 };
 
 try {
@@ -49,6 +50,93 @@ function closeModal() {
   document.getElementById('modal-backdrop').classList.add('hidden');
 }
 
+// --- Apple-style Scroll-driven Storytelling & Progress Bar ---
+function updateScrollExperience() {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pageProgress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+  const topBar = document.getElementById('scroll-progress-bar');
+  if (topBar) {
+    topBar.style.width = `${(pageProgress * 100).toFixed(1)}%`;
+  }
+
+  // Scrollytelling Section
+  const wrapper = document.getElementById('scrolly-showcase');
+  if (!wrapper) return;
+
+  const rect = wrapper.getBoundingClientRect();
+  const totalScrollable = wrapper.offsetHeight - window.innerHeight;
+  let progress = 0;
+  if (totalScrollable > 0) {
+    progress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
+  }
+
+  // 4 scenes: [0..0.25), [0.25..0.50), [0.50..0.75), [0.75..1.0]
+  const sceneIdx = Math.min(3, Math.floor(progress * 4));
+  state.activeScene = sceneIdx;
+
+  const scenes = document.querySelectorAll('.scrolly-scene');
+  scenes.forEach((sc, idx) => {
+    const localProgress = (progress * 4) - idx; // 0..1 when active
+    if (idx === sceneIdx) {
+      sc.classList.add('is-active');
+      const scale = 0.96 + Math.sin(Math.min(1, Math.max(0, localProgress)) * Math.PI) * 0.04;
+      sc.style.transform = `translateY(0px) scale(${scale.toFixed(3)})`;
+    } else {
+      sc.classList.remove('is-active');
+      const dir = idx < sceneIdx ? -32 : 32;
+      sc.style.transform = `translateY(${dir}px) scale(0.95)`;
+    }
+  });
+
+  // Kinetic glow color & position per scene
+  const glow = document.getElementById('scrolly-glow');
+  if (glow) {
+    const colors = [
+      'radial-gradient(circle, rgba(226,186,75,0.65), transparent 70%)',
+      'radial-gradient(circle, rgba(158,27,50,0.7), transparent 70%)',
+      'radial-gradient(circle, rgba(33,72,138,0.8), transparent 70%)',
+      'radial-gradient(circle, rgba(16,185,129,0.55), transparent 70%)'
+    ];
+    glow.style.background = colors[sceneIdx];
+    glow.style.transform = `translate(${(progress - 0.5) * 140}px, ${Math.sin(progress * Math.PI * 2) * 40}px)`;
+  }
+
+  // Update 3D perspective card in Scene 2
+  const card3d = document.getElementById('scene2-3d-card');
+  if (card3d) {
+    const p2 = Math.min(1, Math.max(0, (progress - 0.2) / 0.35));
+    const rotY = (0.5 - p2) * 18;
+    const rotX = (p2 - 0.5) * 10;
+    card3d.style.transform = `perspective(900px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+  }
+
+  // Update scene dots & bar
+  document.querySelectorAll('.scrolly-dot').forEach((dot, idx) => {
+    if (idx === sceneIdx) {
+      dot.classList.add('bg-gold-400', 'scale-125');
+      dot.classList.remove('bg-white/30');
+    } else {
+      dot.classList.remove('bg-gold-400', 'scale-125');
+      dot.classList.add('bg-white/30');
+    }
+  });
+
+  const stageBar = document.getElementById('scrolly-stage-progress');
+  if (stageBar) {
+    stageBar.style.width = `${(progress * 100).toFixed(1)}%`;
+  }
+}
+
+function jumpToScene(idx) {
+  const wrapper = document.getElementById('scrolly-showcase');
+  if (!wrapper) return;
+  const totalScrollable = wrapper.offsetHeight - window.innerHeight;
+  const targetY = wrapper.offsetTop + (totalScrollable * (idx + 0.12) / 4);
+  window.scrollTo({ top: targetY, behavior: 'smooth' });
+}
+
 // --- Count-Up Animation for Hero KPIs ---
 function animateCounters() {
   document.querySelectorAll('[data-count-to]').forEach(el => {
@@ -76,7 +164,7 @@ function initScrollReveal() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
 
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
@@ -128,7 +216,6 @@ function renderNews() {
 function renderPastExams() {
   const exam = PAST_EXAMS_DATA.find(e => e.id === state.selectedExamId) || PAST_EXAMS_DATA[0];
 
-  // Sidebar / Subject Selector
   const selectorContainer = document.getElementById('exam-subject-list');
   selectorContainer.innerHTML = PAST_EXAMS_DATA.map(e => {
     const active = e.id === exam.id;
@@ -153,12 +240,11 @@ function renderPastExams() {
     });
   });
 
-  // Main Viewer
   const viewer = document.getElementById('exam-viewer-panel');
   const tabs = [
     { id: 'question', label: '問題抜粋・講評' },
     { id: 'answer', label: '模範解答・配点' },
-    { id: 'explanation', label: '講師の徹底解説' },
+    { id: 'explanation', label: '真夏独自・徹底解説' },
     { id: 'quiz', label: '実践チャレンジ' }
   ];
 
@@ -168,7 +254,7 @@ function renderPastExams() {
       <div class="space-y-4 step-reveal">
         <p class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">${exam.summary}</p>
         <div>
-          <div class="text-xs font-bold text-navy-900 mb-2">出題内容（抜粋・再現）</div>
+          <div class="text-xs font-bold text-navy-900 mb-2">出題内容（抜粋・真夏予備学校再構成）</div>
           <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 bg-navy-950/5 p-4 rounded-xl border border-slate-200 leading-relaxed">${exam.questionExcerpt}</pre>
         </div>
       </div>
@@ -176,7 +262,7 @@ function renderPastExams() {
   } else if (state.selectedExamTab === 'answer') {
     tabContent = `
       <div class="space-y-3 step-reveal">
-        <div class="text-xs font-bold text-slate-500 mb-1">東京淫夢大学 公開模範解答・配点基準</div>
+        <div class="text-xs font-bold text-slate-500 mb-1">東京淫夢大学 模範解答・配点基準</div>
         ${exam.modelAnswers.map(m => `
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
@@ -201,7 +287,7 @@ function renderPastExams() {
           </div>
         </div>
         <div class="space-y-3">
-          ${shown.map((st, i) => `
+          ${shown.map(st => `
             <div class="step-reveal p-4 rounded-xl border-l-4 border-crimson-600 bg-slate-50 shadow-sm">
               <div class="text-sm font-black text-navy-900">${st.title}</div>
               <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${st.detail}</p>
@@ -536,7 +622,7 @@ function initCharts() {
   });
 }
 
-// --- Simulator (Official 810pt Science / Humanities tracks) ---
+// --- Simulator ---
 function renderSimulatorSliders() {
   const cfg = TRACK_CONFIG[state.simTrack];
   document.getElementById('sim-track-label').textContent = cfg.label;
@@ -639,9 +725,74 @@ function renderCampus() {
   document.getElementById('campus-visit-btn').addEventListener('click', () => openInquiryModal());
 }
 
+
+function openFullPdfViewer() {
+  const sectionsHtml = PAST_EXAMS_DATA.map((ex, i) => `
+    <div class="border border-slate-200 rounded-xl p-5 bg-white space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <div>
+          <span class="text-[11px] font-bold text-crimson-600">第${i + 1}章｜${ex.year}</span>
+          <h4 class="text-base font-black text-navy-900">${ex.subject}</h4>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">${ex.timeAndScore}</span>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">${ex.summary}</p>
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-navy-900">模範解答・配点</div>
+        ${ex.modelAnswers.map(m => `
+          <div class="text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+            <span class="font-bold text-navy-900">${m.q}：</span>${m.ans} <span class="text-slate-500">（${m.pts}）</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-crimson-600">真夏予備学校 独自解説</div>
+        ${ex.explanationSteps.map(s => `
+          <div class="text-xs border-l-2 border-navy-900 pl-3 py-1">
+            <div class="font-bold text-slate-800">${s.title}</div>
+            <div class="text-slate-600 mt-0.5 leading-relaxed">${s.detail}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  openModal(`
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-[11px] font-bold text-gold-600 uppercase">Printable Booklet View</span>
+          <h3 class="text-lg font-black text-navy-900">2026年度 東京淫夢大学 全問解答・独自解説集</h3>
+        </div>
+        <button type="button" id="print-pdf-booklet-btn" class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          印刷 / PDF保存
+        </button>
+      </div>
+      <div class="space-y-4">${sectionsHtml}</div>
+    </div>
+  `);
+  const modalCard = document.getElementById('modal-card');
+  if (modalCard) {
+    modalCard.classList.remove('max-w-lg');
+    modalCard.classList.add('max-w-3xl');
+  }
+  const printBtn = document.getElementById('print-pdf-booklet-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+}
+
 // --- Event Listeners & Init ---
 window.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  window.addEventListener('scroll', updateScrollExperience, { passive: true });
+  document.querySelectorAll('.scrolly-dot').forEach((dot, idx) => {
+    dot.addEventListener('click', () => jumpToScene(idx));
+  });
+
+  document.getElementById('modal-close-btn').addEventListener('click', () => { const mc = document.getElementById('modal-card'); if (mc) { mc.classList.remove('max-w-3xl'); mc.classList.add('max-w-lg'); } closeModal(); });
+  const fullPdfBtn = document.getElementById('open-full-pdf-viewer-btn');
+  if (fullPdfBtn) fullPdfBtn.addEventListener('click', openFullPdfViewer);
   document.getElementById('modal-backdrop').addEventListener('click', (e) => {
     if (e.target.id === 'modal-backdrop') closeModal();
   });
@@ -784,5 +935,6 @@ window.addEventListener('DOMContentLoaded', () => {
   initCharts();
   animateCounters();
   initScrollReveal();
+  updateScrollExperience();
   lucide.createIcons();
 });

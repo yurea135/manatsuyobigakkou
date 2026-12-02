@@ -42,6 +42,11 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-400 selection:text-navy-950">
 
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full bg-gradient-to-r from-gold-400 via-crimson-600 to-navy-900 transition-[width] duration-75" style="width: 0%"></div>
+  </div>
+
   <!-- Top Utility Bar -->
   <div class="bg-navy-950 text-slate-300 text-xs border-b border-navy-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
@@ -58,7 +63,12 @@
           東京淫夢大学 公式サイト
           <i data-lucide="external-link" class="w-3 h-3"></i>
         </a>
-        <a href="https://tokyoinmu-u.jp/pastexam/" target="_blank" rel="noopener noreferrer" class="hover:text-white inline-flex items-center gap-1 transition-colors">
+        <div class="flex flex-wrap gap-2 self-start md:self-auto">
+          <button id="open-full-pdf-viewer-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow-sm transition-colors">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            全問解説PDFビューアを開く
+          </button>
+          <a href="https://tokyoinmu-u.jp/pastexam/" target="_blank" rel="noopener noreferrer" class="hover:text-white inline-flex items-center gap-1 transition-colors">
           東淫大 過去問アーカイブ
           <i data-lucide="external-link" class="w-3 h-3"></i>
         </a>
@@ -84,7 +94,7 @@
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-5 text-sm font-bold text-slate-700">
-        <a href="#news" class="hover:text-navy-900 transition-colors whitespace-nowrap">入試速報</a>
+        <a href="#scrolly-showcase" class="hover:text-navy-900 transition-colors whitespace-nowrap">合格メソッド</a>
         <a href="#past-exams" class="text-crimson-600 hover:text-crimson-700 transition-colors whitespace-nowrap flex items-center gap-1">
           <i data-lucide="book-open-check" class="w-4 h-4"></i>過去問解説
         </a>
@@ -114,8 +124,9 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+      <a href="#scrolly-showcase" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">合格メソッド（スクロール体験）</a>
       <a href="#news" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">入試速報</a>
-      <a href="#past-exams" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-crimson-600 hover:bg-slate-100">過去問・解答解説アーカイブ</a>
+      <a href="#past-exams" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-crimson-600 hover:bg-slate-100">過去問・独自解答解説</a>
       <a href="#courses" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">コース案内</a>
       <a href="#instructors" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">講師陣</a>
       <a href="#analytics" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100">合格実績・分析</a>
@@ -135,19 +146,19 @@
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold-400/40 text-gold-400 text-xs font-bold tracking-wide">
             <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-            2027年度 東京淫夢大学入試・2026年度過去問解説公開中
+            2027年度 東京淫夢大学入試・2026年度独自解説公開中
           </div>
           <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
             <span class="text-gold-400">810点</span>の壁を、突破せよ。<br />
             東淫大合格への最短王道。
           </h1>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-            真夏予備学校は、1919年創立・QS世界大学ランキング81位の国↑公↓立「東京淫夢大学」に特化した日本唯一の専門予備校です。野獣医学部をはじめとする全9学部の最新出題傾向、2026年度理系数学「超難化」や英語第4問の徹底解説、漢字検定「漢之見本」まで完全網羅。
+            真夏予備学校は、1919年創立・QS世界大学ランキング81位の国↑公↓立「東京淫夢大学」に特化した日本唯一の専門予備校です。スクロールで体感する合格メソッドと、2026年度過去問の独自徹底解説で君を合格へ導きます。
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
             <a href="#past-exams" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5">
               <i data-lucide="book-open-check" class="w-5 h-5"></i>
-              2026年度 過去問・解答解説を見る
+              2026年度 過去問・独自解説を見る
             </a>
             <a href="#simulator" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition-all">
               <i data-lucide="calculator" class="w-5 h-5 text-gold-400"></i>
@@ -199,6 +210,120 @@
     </div>
   </section>
 
+  <!-- Apple-style Scrollytelling Showcase (4 Dynamic Scroll Scenes) -->
+  <section id="scrolly-showcase" class="scrolly-wrapper text-white">
+    <div class="scrolly-sticky">
+      <div id="scrolly-glow" class="scrolly-glow"></div>
+
+      <!-- Scene Dots & Stage Progress -->
+      <div class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-3">
+        <button type="button" aria-label="シーン1" class="scrolly-dot w-3 h-3 rounded-full bg-gold-400 transition-all"></button>
+        <button type="button" aria-label="シーン2" class="scrolly-dot w-3 h-3 rounded-full bg-white/30 transition-all"></button>
+        <button type="button" aria-label="シーン3" class="scrolly-dot w-3 h-3 rounded-full bg-white/30 transition-all"></button>
+        <button type="button" aria-label="シーン4" class="scrolly-dot w-3 h-3 rounded-full bg-white/30 transition-all"></button>
+      </div>
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2">
+        <span class="text-[10px] tracking-widest uppercase text-slate-400 font-bold">Scroll to Explore Scenes</span>
+        <div class="w-36 h-1 bg-white/15 rounded-full overflow-hidden">
+          <div id="scrolly-stage-progress" class="h-full bg-gold-400 transition-[width] duration-75" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Scene 1 -->
+      <div class="scrolly-scene is-active max-w-5xl mx-auto text-center">
+        <div class="space-y-5 px-4">
+          <div class="text-xs font-bold tracking-[0.25em] text-gold-400 uppercase">Scene 01 — The Tradition</div>
+          <h2 class="text-3xl sm:text-6xl font-black tracking-tight leading-tight bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
+            1919年からの伝統を、<br />810点の科学へ。
+          </h2>
+          <p class="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            QS世界大学ランキング81位・9学部を擁する東京淫夢大学の入試は、もはや気合だけでは突破できません。真夏予備学校は過去問と配点構造を徹底的に数値化しました。
+          </p>
+        </div>
+      </div>
+
+      <!-- Scene 2 -->
+      <div class="scrolly-scene max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8 items-center px-4 w-full">
+          <div class="space-y-4">
+            <div class="text-xs font-bold tracking-[0.25em] text-crimson-600 uppercase">Scene 02 — Math Analysis</div>
+            <h2 class="text-2xl sm:text-5xl font-black leading-tight">
+              2026年 理系数学<br /><span class="text-gold-400">「超難化」</span>を解体する。
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              240点満点の理系数学大問1。整数論と極限の融合問題を「810 = 2 × 3⁴ × 5」の剰余分解と部分点獲得テンプレートで確実に攻略します。
+            </p>
+          </div>
+          <div id="scene2-3d-card" class="perspective-card bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold text-gold-400">
+              <span>2026 理系数学 大問1 解法構造</span>
+              <span>配点 40 / 240</span>
+            </div>
+            <div class="font-mono text-lg sm:text-2xl font-black text-white bg-navy-950/70 p-4 rounded-xl border border-white/10 text-center">
+              810 = 2 × 3⁴ × 5
+            </div>
+            <div class="space-y-2 text-xs text-slate-200">
+              <div class="flex justify-between"><span>Step 1: 特性方程式で一般項導出</span><span class="text-emerald-400 font-bold">+12点</span></div>
+              <div class="flex justify-between"><span>Step 2: mod 2430 周期性証明</span><span class="text-emerald-400 font-bold">+14点</span></div>
+              <div class="flex justify-between"><span>Step 3: 比較判定法で収束評価</span><span class="text-emerald-400 font-bold">+14点</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3 -->
+      <div class="scrolly-scene max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8 items-center px-4 w-full">
+          <div class="order-2 md:order-1 grid grid-cols-2 gap-4">
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+              <div class="text-xs text-gold-400 font-bold">英語 第4問</div>
+              <div class="text-xl font-black mt-1">"Akushiroyo"</div>
+              <p class="text-xs text-slate-300 mt-2">文脈から命令調を即断する語用論的読解</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+              <div class="text-xs text-gold-400 font-bold">漢字検定推奨</div>
+              <div class="text-xl font-black mt-1">漢之見本</div>
+              <p class="text-xs text-slate-300 mt-2">準一級レベルの語彙を国語200点へ直結</p>
+            </div>
+            <div class="col-span-2 bg-crimson-600/25 border border-crimson-600/50 rounded-2xl p-4 text-xs text-slate-200">
+              文系英語200点・理系英語120点。同じ冊子でも配点傾斜を見抜く戦略が勝敗を分けます。
+            </div>
+          </div>
+          <div class="order-1 md:order-2 space-y-4">
+            <div class="text-xs font-bold tracking-[0.25em] text-gold-400 uppercase">Scene 03 — Language Mastery</div>
+            <h2 class="text-2xl sm:text-5xl font-black leading-tight">
+              英語と「漢之見本」の<br />同時攻略。
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              第3問・第4問の記述和訳・英訳から、東淫大特有の迫真表現の推測まで。真夏予備学校の独自解説なら、初見の文章でも迷いません。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 4 -->
+      <div class="scrolly-scene max-w-4xl mx-auto text-center">
+        <div class="space-y-6 px-4">
+          <div class="text-xs font-bold tracking-[0.25em] text-emerald-400 uppercase">Scene 04 — Your Victory</div>
+          <h2 class="text-3xl sm:text-5xl font-black leading-tight">
+            下北沢から、ソウルまで。<br />合格への最終到達点へ。
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+            この下の「過去問・独自解説アーカイブ」で実際の解法を体感し、「810点 合格判定」で現在の立ち位置を確かめましょう。
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <a href="#past-exams" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-sm transition-transform hover:scale-105">
+              独自解説アーカイブへ進む
+            </a>
+            <a href="#simulator" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition-colors">
+              合格判定を試す
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- News & Announcements Section -->
   <section id="news" class="reveal py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -221,13 +346,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Past Exam Archive &amp; Solutions</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">東京淫夢大学 過去問・解答解説アーカイブ</h2>
-          <p class="text-sm text-slate-300 mt-1">公式サイト公開の2026年度入試問題・模範解答に基づく、真夏予備学校講師陣の徹底解説＆実践チャレンジ。</p>
+          <span class="text-xs font-bold tracking-widest text-gold-400 uppercase">Past Exam Archive &amp; Original Solutions</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">東京淫夢大学 過去問・独自解答解説アーカイブ</h2>
+          <p class="text-sm text-slate-300 mt-1">2026年度入試の英語・理系数学・文系数学・国語について、真夏予備学校講師陣による独自解法と実践チャレンジを収録。</p>
         </div>
         <a href="https://tokyoinmu-u.jp/pastexam/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-gold-400 transition-colors self-start md:self-auto">
           東淫大 公式過去問ページへ <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         </a>
+        </div>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6 items-start">
